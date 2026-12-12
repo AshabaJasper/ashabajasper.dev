@@ -1,5 +1,6 @@
 import { awards, skillGroups } from "@/data/cv";
 import { experience, experiencePeriod } from "@/data/experience";
+import { demos } from "@/data/open-source";
 import { profile } from "@/data/profile";
 import { allWork, featuredWork, sectorYear, work, workBySlug, workKinds, type WorkItem, type WorkKind } from "@/data/work";
 
@@ -57,6 +58,7 @@ export const COMMANDS: readonly CommandSpec[] = [
   { name: "help", usage: "help", description: "List the commands" },
   { name: "whoami", usage: "whoami", description: "Who built this" },
   { name: "projects", usage: "projects [kind]", description: "The work, by kind: systems, websites, ecommerce, mobile, all" },
+  { name: "demos", usage: "demos", description: "Open-source demos and code" },
   { name: "project", usage: "project <slug>", description: "One project in detail" },
   { name: "open", usage: "open <slug|page>", description: "Go to a case study or a page" },
   { name: "experience", usage: "experience", description: "Roles, newest first" },
@@ -332,6 +334,8 @@ export function runCommand(input: string, ctx: TermContext): TermResult {
       return { lines: help() };
     case "whoami":
       return { lines: whoami() };
+    case "demos":
+      return { lines: demos.map((item) => line(t(item.name, "strong"), "  ", t("Demo", "accent", item.demo), "  ", t("GitHub", "accent", item.source))) };
     case "projects":
       return { lines: projects(arg) };
     case "project":

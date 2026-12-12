@@ -105,7 +105,7 @@ export default async function WorkPage({ searchParams }: WorkPageProps) {
     <>
       <PageHeader
         kicker="Work"
-        title="Every project, in one place."
+        title="Client projects."
         lede={
           <p>
             {work.length} projects: systems that run hotels, firms and public votes, online stores, mobile apps and
@@ -115,7 +115,8 @@ export default async function WorkPage({ searchParams }: WorkPageProps) {
         }
       >
         {/* id="hero-actions": the sticky mobile bar waits until this scrolls out of view. */}
-        <div id="hero-actions" className="mt-5">
+        <div id="hero-actions" className="mt-5 flex flex-wrap gap-x-6">
+          <ArrowLink href="/#open-source">Explore independent demos</ArrowLink>
           <ArrowLink href="/contact">Tell me about your project</ArrowLink>
         </div>
       </PageHeader>

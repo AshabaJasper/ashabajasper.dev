@@ -1,4 +1,5 @@
 import "server-only";
+import { demos } from "@/data/open-source";
 import { profile } from "@/data/profile";
 import { awards, certifications, cvSummary, notableProjects, skillGroups } from "@/data/cv";
 import { experience, experiencePeriod } from "@/data/experience";
@@ -38,7 +39,8 @@ export async function buildLlmsTxt(): Promise<string> {
     `- [Home](${p("/")}): who he is, selected work and writing`,
     `- [CV](${p("/cv")}): full dated experience, education, skills, awards and certifications`,
     `- [About](${p("/about")}): background and approach`,
-    `- [Work](${p("/work")}): all ${work.length} projects`,
+    `- [Work](${p("/work")}): ${work.length} client projects`,
+    `- [Independent open-source demos](${p("/#open-source")})`,
     `- [Contact](${p("/contact")}): how to reach him`,
     `- [Full profile for language models](${p("/llms-full.txt")}): everything above in one file`,
     "",
@@ -86,7 +88,9 @@ export async function buildLlmsFullTxt(): Promise<string> {
     lines.push("", `Stack: ${w.caseStudy.stack.join(", ")}`, "");
   }
 
-  lines.push(`## All projects (${work.length})`, "");
+  lines.push("## Independent open-source demos", "");
+  for (const demo of demos) lines.push(`- [${demo.name}](${demo.demo}) ([code](${demo.source})): ${demo.copy}`);
+  lines.push("", `## All projects (${work.length})`, "");
   for (const w of work) {
     const meta = [w.sector, w.year ? String(w.year) : null].filter(Boolean).join(", ");
     lines.push(`- ${w.name} (${meta})${w.url ? ` ${w.url}` : ""}: ${w.summary}`);

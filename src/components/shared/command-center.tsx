@@ -137,6 +137,7 @@ export function CommandCenter({
     const work = allWork();
     const pages: Item[] = [
       { id: "home", group: "Pages", label: "Home", icon: "page", keywords: "index start terminal", run: () => toPortfolio("/") },
+      { id: "demos", group: "Pages", label: "Open-source demos", icon: "github", keywords: "quorumbench shelfcast tillmatch spanrelay AI data", run: () => toPortfolio("/#open-source") },
       { id: "work", group: "Pages", label: "Work", hint: `${work.length} projects`, icon: "work", keywords: "projects portfolio map", run: () => toPortfolio("/work") },
       { id: "cv", group: "Pages", label: "CV", hint: "Experience, skills, awards", icon: "cv", keywords: "resume experience skills timeline", run: () => toPortfolio("/cv") },
       { id: "about", group: "Pages", label: "About", icon: "about", keywords: "bio", run: () => toPortfolio("/about") },

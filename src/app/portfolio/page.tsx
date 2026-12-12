@@ -19,6 +19,7 @@ import { EmailLink } from "@/components/portfolio/email-link";
 import { Terminal } from "@/components/portfolio/terminal";
 import { TERM_INTRO_SCRIPT } from "@/components/portfolio/terminal-intro";
 import { FeaturedStack, NumbersBand, TechMarquee, Wordmarks } from "@/components/portfolio/showcase";
+import { OpenSource } from "@/components/portfolio/open-source";
 import { WorkMapSection } from "@/components/portfolio/work-map-section";
 import { ArrowLink, SectionHeading, buttonPrimary, buttonSecondary } from "@/components/portfolio/ui";
 import { formatDate } from "@/components/portfolio/format";
@@ -156,6 +157,9 @@ export default async function HomePage() {
                   Download CV
                 </a>
               </Magnetic>
+              <a href="#open-source" className="text-primary inline-flex min-h-11 items-center gap-1 px-2 text-[0.92rem] font-medium hover:underline">
+                Try the demos <Code aria-hidden className="size-4" />
+              </a>
               <a href="#work" className="group text-foreground inline-flex min-h-11 items-center gap-2 px-2 text-[0.92rem] font-medium">
                 <span className="decoration-primary underline-offset-4 group-hover:underline">See the work</span>
                 <ArrowDown aria-hidden className="text-primary size-4 transition-transform group-hover:translate-y-0.5" strokeWidth={2} />
@@ -207,11 +211,13 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <OpenSource />
+
       {/* Selected work */}
       <section id="work" aria-labelledby="work-title" className="scroll-mt-20">
         <div className="container-page pb-20 sm:pb-28">
           <SectionHeading id="work-title" icon={Sparkles} index="01" kicker="Selected work" title="Five systems, in detail.">
-            <ArrowLink href="/work">All {work.length} projects</ArrowLink>
+            <ArrowLink href="/work">All {work.length} client projects</ArrowLink>
           </SectionHeading>
           <div className="mt-12 sm:mt-14">
             <FeaturedStack items={featured} />
@@ -227,7 +233,7 @@ export default async function HomePage() {
       {/* Work map */}
       <section aria-labelledby="map-title">
         <div className="container-page py-20 sm:py-28">
-          <SectionHeading id="map-title" icon={Map} index="02" kicker="Work map" title={`All ${work.length} projects, mapped.`}>
+          <SectionHeading id="map-title" icon={Map} index="02" kicker="Work map" title={`${work.length} client projects, mapped.`}>
             <p className="text-ink-soft max-w-[38ch] text-[0.95rem] leading-relaxed sm:text-right">
               One mark per project. Group them, highlight a technology, then open any one.
             </p>
