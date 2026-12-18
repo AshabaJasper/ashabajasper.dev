@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { profile } from "@/data/profile";
 import { allWork, sectorYear } from "@/data/work";
+import { demos } from "@/data/demos";
 import { cn } from "@/lib/utils";
 
 export interface PalettePost {
@@ -137,7 +138,8 @@ export function CommandCenter({
     const work = allWork();
     const pages: Item[] = [
       { id: "home", group: "Pages", label: "Home", icon: "page", keywords: "index start terminal", run: () => toPortfolio("/") },
-      { id: "work", group: "Pages", label: "Work", hint: `${work.length} projects`, icon: "work", keywords: "projects portfolio map", run: () => toPortfolio("/work") },
+      { id: "work", group: "Pages", label: "Work", hint: `${work.length} client projects`, icon: "work", keywords: "projects portfolio map", run: () => toPortfolio("/work#client-work") },
+      { id: "demos", group: "Pages", label: "Live demos", hint: `${demos.length} games and tools`, icon: "work", keywords: "personal projects portfolio games tools", run: () => toPortfolio("/work#demos") },
       { id: "cv", group: "Pages", label: "CV", hint: "Experience, skills, awards", icon: "cv", keywords: "resume experience skills timeline", run: () => toPortfolio("/cv") },
       { id: "about", group: "Pages", label: "About", icon: "about", keywords: "bio", run: () => toPortfolio("/about") },
       { id: "now", group: "Pages", label: "Now", icon: "page", keywords: "current focus", run: () => toPortfolio("/now") },
@@ -168,6 +170,15 @@ export function CommandCenter({
         keywords: `${w.slug} ${w.kind} ${w.stack.join(" ")}`,
         run: () => toPortfolio(`/work#${w.slug}`),
       }));
+    const demoItems: Item[] = demos.map((demo) => ({
+      id: `demo-${demo.slug}`,
+      group: "Projects" as const,
+      label: demo.name,
+      hint: "Live demo",
+      icon: "work" as const,
+      keywords: `${demo.slug} ${demo.description}`,
+      run: () => toPortfolio(`/work#${demo.slug}`),
+    }));
     const writing: Item[] = posts.map((p) => ({
       id: `post-${p.slug}`,
       group: "Writing" as const,
@@ -193,7 +204,7 @@ export function CommandCenter({
       { id: "terminal", group: "Actions", label: "Open the terminal", icon: "terminal", keywords: "shell console command", run: () => focusTerminal() },
       { id: "keys", group: "Actions", label: "Keyboard shortcuts", icon: "keys", keywords: "help keys", run: () => setHelp(true) },
     ];
-    return [...pages, ...cases, ...actions, ...writing, ...projects];
+    return [...pages, ...cases, ...actions, ...writing, ...projects, ...demoItems];
     // The callbacks close over stable setters and props.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [posts, portfolioPrefix, blogPrefix, resolvedTheme]);

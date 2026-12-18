@@ -1,4 +1,5 @@
 import { awards, skillGroups } from "@/data/cv";
+import { demos } from "@/data/demos";
 import { experience, experiencePeriod } from "@/data/experience";
 import { profile } from "@/data/profile";
 import { allWork, featuredWork, sectorYear, work, workBySlug, workKinds, type WorkItem, type WorkKind } from "@/data/work";
@@ -74,6 +75,7 @@ const HIDDEN = ["ls", "cd", "pwd", "sudo", "history", "echo", "exit", "rm", "dat
 const PAGES: Record<string, string> = {
   home: "/",
   work: "/work",
+  demos: "/work#demos",
   about: "/about",
   now: "/now",
   contact: "/contact",
@@ -210,6 +212,7 @@ function projects(arg: string | undefined): TermLine[] {
     const slugWidth = Math.max(...featured.map((f) => f.slug.length)) + 2;
     return [
       line(t(`${work.length} projects`, "strong"), t(", all built at Persmon Technologies.", "muted")),
+      line(t("Personal projects include ", "muted"), t(`${demos.length} live demos`, "accent", PAGES.demos), t(" (open demos)", "muted")),
       blank,
       line(t("Case studies", "muted")),
       ...featured.map((f) => line(t(f.slug.padEnd(slugWidth), "accent", projectHref(f)), f.name)),

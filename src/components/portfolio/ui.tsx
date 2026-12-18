@@ -121,8 +121,10 @@ export function ExternalLink({
 
 /** A plain internal text link with an arrow, used for "All projects" and similar. */
 export function ArrowLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
+  // Use native fragment navigation so the browser scrolls even when part of the target is already visible.
+  const Anchor = href.includes("#") ? "a" : Link;
   return (
-    <Link
+    <Anchor
       href={href}
       className={cn("group text-foreground inline-flex min-h-11 items-center gap-2 font-mono text-[0.82rem]", className)}
     >
@@ -130,6 +132,6 @@ export function ArrowLink({ href, children, className }: { href: string; childre
       <span aria-hidden className="text-primary transition-transform duration-200 group-hover:translate-x-1">
         &rarr;
       </span>
-    </Link>
+    </Anchor>
   );
 }

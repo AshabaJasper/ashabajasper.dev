@@ -28,6 +28,7 @@ import { experience, experiencePeriod } from "@/data/experience";
 import { profile } from "@/data/profile";
 import { highlights as byTheNumbers, yearsShipping } from "@/data/highlights";
 import { featuredWork, sectors, work } from "@/data/work";
+import { demos } from "@/data/demos";
 import { getAllPosts } from "@/lib/content/posts";
 import { crossHref } from "@/lib/links";
 import { pageMetadata } from "@/lib/seo";
@@ -211,7 +212,10 @@ export default async function HomePage() {
       <section id="work" aria-labelledby="work-title" className="scroll-mt-20">
         <div className="container-page pb-20 sm:pb-28">
           <SectionHeading id="work-title" icon={Sparkles} index="01" kicker="Selected work" title="Five systems, in detail.">
-            <ArrowLink href="/work">All {work.length} projects</ArrowLink>
+            <div className="flex flex-wrap gap-x-6">
+              <ArrowLink href="/work#demos">Try {demos.length} live demos</ArrowLink>
+              <ArrowLink href="/work#client-work">All {work.length} client projects</ArrowLink>
+            </div>
           </SectionHeading>
           <div className="mt-12 sm:mt-14">
             <FeaturedStack items={featured} />

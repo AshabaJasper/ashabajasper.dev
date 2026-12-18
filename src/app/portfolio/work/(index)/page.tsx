@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, LayoutGrid, Map, Star } from "lucide-react";
 import { KIND_ICON, sectorIcon } from "@/components/portfolio/icons";
+import { LiveDemos } from "@/components/portfolio/live-demos";
+import { demos } from "@/data/demos";
 import { ArrowLink, PageHeader, StackLine } from "@/components/portfolio/ui";
 import { WorkMapSection } from "@/components/portfolio/work-map-section";
 import { allWork, sectorSlug, sectors, sectorYear, work, workKinds, type WorkItem } from "@/data/work";
@@ -13,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/work",
   title: "Work",
   description:
-    "All 47 projects by Ashaba Jasper: hotel, operations and civic data systems, online stores, mobile apps and websites for organisations in Uganda and East Africa.",
+    `Try ${demos.length} browser games and tools by Ashaba Jasper. Explore ${work.length} client projects in hospitality, operations, civic data and e-commerce across East Africa.`,
 });
 
 interface WorkPageProps {
@@ -108,22 +110,25 @@ export default async function WorkPage({ searchParams }: WorkPageProps) {
         title="Every project, in one place."
         lede={
           <p>
-            {work.length} projects: systems that run hotels, firms and public votes, online stores, mobile apps and
-            websites for organisations in Uganda and East Africa. All of them were built at
-            Persmon Technologies.
+            Try my games and tools in your browser, or explore the {work.length} projects I built
+            at Persmon Technologies for organisations in Uganda and East Africa.
           </p>
         }
       >
         {/* id="hero-actions": the sticky mobile bar waits until this scrolls out of view. */}
-        <div id="hero-actions" className="mt-5">
+        <div id="hero-actions" className="mt-5 flex flex-wrap gap-x-6">
+          <ArrowLink href="#demos">Try the demos</ArrowLink>
+          <ArrowLink href="#client-work">View client work</ArrowLink>
           <ArrowLink href="/contact">Tell me about your project</ArrowLink>
         </div>
       </PageHeader>
 
-      <section aria-labelledby="map-title" className="container-page pb-20 sm:pb-28">
+      <LiveDemos />
+
+      <section id="client-work" aria-labelledby="map-title" className="container-page scroll-mt-24 pb-20 sm:pb-28">
         <h2 id="map-title" className="kicker mb-6 flex items-center gap-2.5">
           <Map aria-hidden className="text-primary size-4" strokeWidth={1.9} />
-          Work map
+          Client work map
         </h2>
         <WorkMapSection />
       </section>
@@ -133,7 +138,7 @@ export default async function WorkPage({ searchParams }: WorkPageProps) {
           <span aria-hidden className="bg-accent text-primary inline-flex size-11 shrink-0 items-center justify-center rounded-[12px]">
             <LayoutGrid className="size-5" strokeWidth={1.75} />
           </span>
-          The full list
+          All client projects
         </h2>
         <nav aria-label="Filter by sector" className="border-rule border-y py-5">
           <p className="kicker mb-3" id="sector-filter-label">
