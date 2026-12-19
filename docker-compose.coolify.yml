@@ -83,6 +83,7 @@ services:
 
   db:
     image: postgres:16-alpine
+    pull_policy: always
     restart: unless-stopped
     logging: *logging
     environment:

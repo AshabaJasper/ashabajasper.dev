@@ -10,7 +10,7 @@
 #                     docker-compose.coolify.yml runs migrations from it.
 
 FROM node:22-alpine AS base
-RUN apk add --no-cache libc6-compat openssl
+RUN apk upgrade --no-cache && apk add --no-cache libc6-compat openssl
 WORKDIR /app
 
 # Dependencies
@@ -52,6 +52,8 @@ RUN npm run build
 
 # Runtime
 FROM base AS runner
+# Only the tools image runs npm commands. The standalone server needs Node alone.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000

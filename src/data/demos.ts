@@ -29,7 +29,7 @@ export const demoGroups = [
   {
     title: "Business tools",
     items: [
-      demo("delivery-route-planner", "Delivery Route Planner", "Schedule three vans around delivery time windows."),
+      demo("delivery-route-planner", "Delivery Route Planner", "Fix two missed deliveries and replay a 24-stop day."),
       demo("stock-reorder-planner", "Stock Reorder Planner", "Turn stock levels and a budget into purchase orders."),
       demo("safari-quote-builder", "Safari Quote Builder", "Price a safari in USD or UGX and print a guest quote."),
       demo("event-rental-manager", "Event Rental Manager", "Check equipment availability across bookings."),
