@@ -9,7 +9,7 @@
 #
 # Order on each deploy:
 #   1. db       postgres becomes healthy (pg_isready)
-#   2. migrate  one-shot `prisma migrate deploy` from the tools image, then exits
+#   2. migrate  one-shot Prisma CLI from the migration image, then exits
 #   3. app      starts only if the migration completed successfully
 # A failed migration fails the deploy and leaves the old app container down
 # rather than running against a schema it does not match.
@@ -64,15 +64,14 @@ services:
       retries: 5
       start_period: 20s
 
-  # One-shot: applies pending migrations, then exits. Built from the `tools`
-  # target, because the slim runner image has no Prisma CLI.
+  # The migration image has its own lockfile and no development server.
   migrate:
     build:
       context: .
-      target: tools
+      target: migrate
     restart: "no"
     logging: *logging
-    command: ["npx", "prisma", "migrate", "deploy"]
+    command: ["node", "node_modules/prisma/build/index.js", "migrate", "deploy"]
     environment:
       DATABASE_URL: ${DATABASE_URL}
       NPM_CONFIG_UPDATE_NOTIFIER: "false"

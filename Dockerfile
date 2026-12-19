@@ -7,11 +7,26 @@
 #                     content/ and assets/fonts/. No src/, no dev dependencies.
 #   tools             full source plus dev dependencies, for one-off commands:
 #                     `npx prisma migrate deploy`, `npx tsx scripts/*.ts`.
-#                     docker-compose.coolify.yml runs migrations from it.
+#   migrate           production Prisma CLI, schema and migration history only.
 
 FROM node:22-alpine AS base
 RUN apk upgrade --no-cache && apk add --no-cache libc6-compat openssl
 WORKDIR /app
+
+# Keep the migration job independent of the web build and its test server.
+FROM base AS migration-deps
+COPY deploy/migrate/package.json deploy/migrate/package-lock.json ./
+RUN npm ci --omit=dev --no-fund --no-audit
+
+FROM base AS migrate
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+COPY --from=migration-deps /app/node_modules ./node_modules
+COPY prisma/schema.prisma ./prisma/schema.prisma
+COPY prisma/migrations ./prisma/migrations
+ENV CHECKPOINT_DISABLE=1
+USER node
+RUN node node_modules/prisma/build/index.js --version && test ! -e node_modules/vite
+CMD ["node", "node_modules/prisma/build/index.js", "migrate", "deploy"]
 
 # Dependencies
 FROM base AS deps
