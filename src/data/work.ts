@@ -298,7 +298,7 @@ export const work: WorkItem[] = [
     year: 2026,
     summary:
       "Business website for a Ugandan gypsum ceiling and interiors company, showing services and past work and collecting quote requests.",
-    url: "https://gypsummastersltd.com",
+    url: null,
     stack: ["HTML", "CSS", "JavaScript", "Netlify Forms"],
     featured: false,
     order: 13,
